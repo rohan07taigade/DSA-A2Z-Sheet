@@ -1,0 +1,138 @@
+# TIME AND SPACE COMPLEXITY
+
+## 1. What is Time Complexity?
+
+Time Complexity measures how the execution time of an algorithm grows as the input size (N) increases.
+
+It does not measure the exact time in seconds. It measures the number of operations relative to input size.
+
+Example:
+```cpp
+for(int i = 0; i < n; i++)
+{
+    cout << i << endl;
+}
+```
+The loop executes N times.
+
+Time Complexity = O(N)
+
+## 2. What is Space Complexity?
+
+Space Complexity measures how much additional memory an algorithm requires as the input size increases.
+
+Example:
+```cpp
+int sum = 0;
+
+for(int i = 0; i < n; i++)
+{
+    sum += i;
+}
+```
+Only one extra variable is used.
+
+Auxiliary Space = O(1)
+
+## 3. Common Time Complexities
+
+| Complexity | Name | Example |
+|---|---|---|
+| O(1) | Constant | Array element access |
+| O(log N) | Logarithmic | Binary Search |
+| O(N) | Linear | Single loop |
+| O(N log N) | Linearithmic | Merge Sort |
+| O(N²) | Quadratic | Nested loops |
+| O(N³) | Cubic | Three nested loops |
+| O(2^N) | Exponential | Recursive subsets |
+| O(N!) | Factorial | Generating permutations |
+
+Generally, lower time complexity means better performance for large inputs.
+
+## 4. Understanding Loops
+
+### Single Loop – O(N)
+```cpp
+for(int i = 0; i < n; i++)
+{
+    cout << i;
+}
+```
+
+### Nested Loops – O(N²)
+```cpp
+for(int i = 0; i < n; i++)
+{
+    for(int j = 0; j < n; j++)
+    {
+        cout << i << j;
+    }
+}
+```
+
+### Consecutive Loops – O(N)
+```cpp
+for(int i = 0; i < n; i++) {}
+
+for(int j = 0; j < n; j++) {}
+```
+O(N + N) = O(2N) = O(N)
+
+### Loop Dividing by 2 – O(log N)
+```cpp
+for(int i = n; i > 1; i /= 2)
+{
+    cout << i;
+}
+```
+
+## 5. Best, Average and Worst Case
+
+- Best Case: Minimum operations required.
+- Average Case: Expected operations for typical inputs.
+- Worst Case: Maximum operations required.
+
+Example: Linear Search
+
+- Best Case: Element found at first position → O(1)
+- Worst Case: Element found at last position or absent → O(N)
+
+## 6. Big O, Omega and Theta
+
+- Big O (O): Upper bound.
+- Omega (Ω): Lower bound.
+- Theta (Θ): Tight bound.
+
+These notations describe how an algorithm's resource requirements grow.
+
+## 7. Important Rules
+
+1. Ignore constants: O(2N) → O(N)
+2. Ignore smaller terms: O(N² + N) → O(N²)
+3. Consecutive operations are added.
+4. Nested loops are multiplied when their iteration counts are independent.
+5. Always consider how the input size affects execution.
+
+## 8. Time vs Space Complexity
+
+| Time Complexity | Space Complexity |
+|---|---|
+| Measures execution growth | Measures memory usage |
+| Focuses on operations | Focuses on memory |
+| Example: O(N) | Example: O(1) |
+
+## 9. Important DSA Practice
+
+While analysing an algorithm, always ask:
+
+1. How many times does the loop execute?
+2. Are there nested loops?
+3. Is the input size being divided or multiplied?
+4. How much extra memory is being used?
+5. What happens in the worst case?
+
+### Final Reminder
+
+Time Complexity = How execution grows with input size.
+
+Space Complexity = How memory usage grows with input size.
