@@ -1,0 +1,35 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    // Function to get the sum of array elements
+    int sum(int arr[], int n) {
+        int ans = 0; // to store the answer
+        
+        // Iterate on all the elements
+        for(int i = 0; i < n; i++) {
+            // Add the current element to the sum
+            ans = ans + arr[i]; 
+        }
+        
+        // Return the result
+        return ans;
+    }
+};
+
+// Main method
+int main() {
+    int n = 4;
+    int arr[] = {1, 2, 3, 8};   
+    
+    // Creating an instance of solution class
+    Solution sol;
+    
+    // Function call to get the sum of array elements
+    int result = sol.sum(arr, n); 
+    
+    // output the result
+    cout << "The sum of array elements is: " << result << endl;     
+    return 0;
+}
